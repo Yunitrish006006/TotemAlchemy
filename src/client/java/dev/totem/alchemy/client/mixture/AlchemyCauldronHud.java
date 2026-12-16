@@ -9,7 +9,6 @@ import dev.totem.alchemy.mixture.AlchemyMixtureTooltipLines;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
 import net.minecraft.ChatFormatting;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -41,7 +40,7 @@ public final class AlchemyCauldronHud {
                 AlchemyCauldronHud::extractRenderState);
     }
 
-    private static void extractRenderState(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker) {
+    private static void extractRenderState(GuiGraphicsExtractor graphics) {
         Minecraft client = Minecraft.getInstance();
         if (client.level == null || client.player == null || client.gui.screen() != null
                 || !(client.hitResult instanceof BlockHitResult hit)
