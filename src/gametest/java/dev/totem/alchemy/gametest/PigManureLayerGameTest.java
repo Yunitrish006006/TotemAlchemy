@@ -1,6 +1,8 @@
 package dev.totem.alchemy.gametest;
 
 import dev.totem.alchemy.block.AlchemyBlocks;
+import dev.totem.alchemy.alchemy.PigManureInteractions;
+import dev.totem.alchemy.registry.AlchemyItems;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -13,6 +15,7 @@ import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.animal.pig.Pig;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.projectile.throwableitemprojectile.Snowball;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameType;
@@ -69,6 +72,22 @@ public final class PigManureLayerGameTest {
         require(helper, !AlchemyBlocks.addPigManureLayer(level, pilePos),
                 "An eight-layer manure pile accepted a ninth layer");
         helper.succeed();
+    }
+
+    @GameTest(maxTicks = 40)
+    public void thrownManureAppliesStinkOnEntityHit(GameTestHelper helper) {
+        helper.setBlock(PILE_POS.below(), Blocks.GRASS_BLOCK);
+        helper.setBlock(PILE_POS, Blocks.AIR);
+        Pig pig = createPig(helper);
+        pig.setNoAi(true);
+        BlockPos target = helper.absolutePos(PILE_POS);
+        Snowball projectile = new Snowball(helper.getLevel(), target.getX() - 1.0D,
+                target.getY() + 0.5D, target.getZ() + 0.5D, new ItemStack(AlchemyItems.PIG_MANURE));
+        projectile.setDeltaMovement(0.6D, 0.0D, 0.0D);
+        require(helper, helper.getLevel().addFreshEntity(projectile), "Could not spawn manure projectile");
+        helper.startSequence().thenExecuteAfter(10, () ->
+                require(helper, PigManureInteractions.hasStink(pig), "Manure projectile did not apply stink"))
+                .thenSucceed();
     }
 
     private static void prepareGround(GameTestHelper helper) {

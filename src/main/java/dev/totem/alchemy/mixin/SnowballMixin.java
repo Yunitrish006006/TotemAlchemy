@@ -5,6 +5,7 @@ import dev.totem.alchemy.registry.AlchemyItems;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.projectile.throwableitemprojectile.Snowball;
+import net.minecraft.world.entity.projectile.throwableitemprojectile.ThrowableBallProjectile;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
@@ -13,12 +14,11 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-@Mixin(Snowball.class)
+@Mixin(ThrowableBallProjectile.class)
 public abstract class SnowballMixin {
     @Inject(method = "onHitEntity", at = @At("HEAD"), cancellable = true)
     private void totem$applyPigManureStink(EntityHitResult hitResult, CallbackInfo ci) {
-        Snowball snowball = (Snowball) (Object) this;
-        if (!AlchemyItems.isPigManure(snowball.getItem())) {
+        if (!((Object) this instanceof Snowball snowball) || !AlchemyItems.isPigManure(snowball.getItem())) {
             return;
         }
 
@@ -31,8 +31,8 @@ public abstract class SnowballMixin {
 
     @Inject(method = "onHit", at = @At("HEAD"))
     private void totem$spreadPigManureOnGrass(HitResult hitResult, CallbackInfo ci) {
-        Snowball snowball = (Snowball) (Object) this;
-        if (!AlchemyItems.isPigManure(snowball.getItem())
+        if (!((Object) this instanceof Snowball snowball)
+                || !AlchemyItems.isPigManure(snowball.getItem())
                 || !(snowball.level() instanceof ServerLevel serverLevel)
                 || !(hitResult instanceof BlockHitResult blockHitResult)) {
             return;
