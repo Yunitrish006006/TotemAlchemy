@@ -290,7 +290,7 @@ data/<namespace>/totem_alchemy/brewing_outcome_weights/*.json
 ./gradlew build
 ```
 
-發佈候選版會使用 Java 25 與TotemCore 0.7.25 JAR 執行單元測試、編譯、
+發佈候選版會使用 Java 25 與 TotemCore 0.7.25 JAR 執行單元測試、編譯、
 Dedicated Server GameTests 與 Client GameTest。遷移測試確認 Alchemy 自有
 持久化資料會在解碼時改寫為 canonical ID。
 所有權與驗證契約見 [EXTRACTION.md](EXTRACTION.md)。
