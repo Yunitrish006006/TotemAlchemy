@@ -1,5 +1,7 @@
 # TotemAlchemy
 
+**0.1.54 · Minecraft 26.4** · [GitHub Releases](https://github.com/Yunitrish006006/TotemAlchemy/releases) · [更新紀錄](CHANGELOG.md)
+
 TotemAlchemy 是 Totem 系列的生存煉金模組，包含豬糞、缽、木灰、硝石、
 火藥、熱可可、櫻花釀與資料驅動煉藥鍋。
 
@@ -18,7 +20,7 @@ Alchemy 章節會自動整合到同一本手冊。
 多人靠近同一座釀造台時，由開始釀造當下最近的非旁觀玩家取得紀錄。效果索引會反向整理同一筆研究。
 Alchemy 使用共用 Totem 手冊的第一章排序；手冊封面與目錄之後會優先顯示煉金內容。
 
-目前版本為 **0.1.54**，支援 TotemCore **0.7.x**。
+目前版本為 **0.1.54**，支援 TotemCore `>=0.7.23 <0.8.0`。
 
 0.1.48 補齊英文、繁體中文與西班牙文資源；繁體中文維持為優先語系。
 
@@ -29,10 +31,12 @@ Alchemy 使用共用 Totem 手冊的第一章排序；手冊封面與目錄之�
 
 ## 安裝
 
+升級時請移除舊版，將 `totem-alchemy-0.1.54.jar` 與下列相依模組放進 `mods`。
+
 Client 與 Server 都放入：
 
 1. Fabric API `0.169.4+26.4`
-2. TotemCore `0.7.x`
+2. [TotemCore](https://github.com/Yunitrish006006/TotemCore/releases/tag/v0.7.25) `0.7.25`
 3. TotemAlchemy `0.1.54`
 
 | 項目 | 需求 |
@@ -286,7 +290,7 @@ data/<namespace>/totem_alchemy/brewing_outcome_weights/*.json
 ./gradlew build
 ```
 
-發佈候選版會使用 Java 25 與相容的 TotemCore 0.7.x JAR 執行單元測試、編譯、
+發佈候選版會使用 Java 25 與TotemCore 0.7.25 JAR 執行單元測試、編譯、
 Dedicated Server GameTests 與 Client GameTest。遷移測試確認 Alchemy 自有
 持久化資料會在解碼時改寫為 canonical ID。
 所有權與驗證契約見 [EXTRACTION.md](EXTRACTION.md)。
